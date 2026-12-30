@@ -82,7 +82,7 @@ function initSmoothScroll() {
 function initReveals() {
   const items = [...document.querySelectorAll('[data-reveal]')];
   if (!items.length) return;
-  // Stagger siblings that share a parent (e.g. bento cells).
+  // Stagger siblings that share a parent (e.g. the stat cards).
   const groups = new Map();
   items.forEach((el) => {
     const n = groups.get(el.parentElement) || 0;
@@ -109,25 +109,26 @@ function buildStage(stage, entries) {
   entries.forEach((entry) => {
     const layer = document.createElement('div');
     layer.className = 'stage-layer';
-    const media = entry.querySelector('.work-media > img, .work-media > .placeholder');
-    if (media) {
-      const clone = media.cloneNode(true);
-      clone.removeAttribute('role');
-      clone.removeAttribute('aria-label');
-      if (clone.tagName === 'IMG') clone.alt = '';
+    const name = document.createElement('p');
+    name.className = 'stage-name';
+    name.textContent = entry.querySelector('.work-name')?.textContent ?? '';
+    const img = entry.querySelector('.work-media > img');
+    if (img) {
+      const clone = img.cloneNode(true);
+      clone.alt = '';
       layer.appendChild(clone);
+    } else {
+      layer.appendChild(name);   // no photo yet: the frame shows the project name
     }
     frame.appendChild(layer);
 
     const caption = document.createElement('div');
     caption.className = 'stage-caption';
-    const name = document.createElement('p');
-    name.className = 'stage-name';
-    name.textContent = entry.querySelector('.work-name')?.textContent ?? '';
     const org = document.createElement('p');
     org.className = 'stage-org';
     org.textContent = (entry.querySelector('.work-org')?.textContent ?? '').split(' · ')[0];
-    caption.append(name, org);
+    if (img) caption.appendChild(name);
+    caption.appendChild(org);
     captions.appendChild(caption);
   });
 

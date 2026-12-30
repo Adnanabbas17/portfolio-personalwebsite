@@ -401,13 +401,6 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
 .section > .container > .heading { margin-bottom: 48px; }
 @media (min-width: 768px) { .section > .container > .heading { margin-bottom: 64px; } }
 
-.placeholder {
-  width: 100%;
-  height: 100%;
-  background: var(--surface);
-  border-radius: var(--radius-panel);
-}
-
 /* Section reveal: only hidden when JS is running and motion is allowed */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
@@ -464,12 +457,24 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
 /* ==========================================================================
    Work: stacked by default; sticky split when JS adds .is-pinned (desktop)
    ========================================================================== */
+.work {
+  position: relative;
+  z-index: 0;   /* keeps ::before behind the content. No overflow or transform here: it would break the sticky stage */
+  padding-bottom: var(--section-space);
+}
+.work::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface);
+}
 .work-list { display: grid; gap: 64px; }
 .work-media { aspect-ratio: 16 / 10; border-radius: var(--radius-panel); overflow: hidden; }
 .work-media img { width: 100%; height: 100%; object-fit: cover; }
+.work-media:not(:has(img)) { display: none; }   /* no photo yet: no empty box */
 .work-card {
-  margin-top: 16px;
-  background: var(--surface);
+  background: var(--bg);
   border-radius: var(--radius-panel);
   padding: 28px;
   transition: transform 600ms var(--ease-out);
@@ -493,21 +498,23 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
   max-width: 52ch;
 }
 .work-outcome strong { font-weight: 600; }
+.work-media + .work-card { margin-top: 16px; }
+.work-media:not(:has(img)) + .work-card { margin-top: 0; }
 .work-stage { display: none; }
 
 @media (min-width: 768px) {
   .work-card { padding: 36px; }
 }
 @media (min-width: 1024px) { .work-name { font-size: 36px; } }
-/* Stacked fallback on wide screens (no JS / reduced motion): image beside text */
+/* Stacked fallback on wide screens (no JS / reduced motion): image beside text, once there is an image */
 @media (min-width: 1024px) {
-  .work-layout:not(.is-pinned) .work-entry {
+  .work-layout:not(.is-pinned) .work-entry:has(.work-media img) {
     display: grid;
     grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
     gap: 32px;
     align-items: center;
   }
-  .work-layout:not(.is-pinned) .work-card { margin-top: 0; }
+  .work-layout:not(.is-pinned) .work-media + .work-card { margin-top: 0; }
 }
 
 /* Pinned split (only when JS enabled it: >=1024px, motion allowed) */
@@ -524,8 +531,8 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
 }
 .work-layout.is-pinned .work-media { display: none; }
 .work-layout.is-pinned .work-list { gap: 24px; padding-bottom: 8vh; }
+.work-layout.is-pinned .work-media + .work-card { margin-top: 0; }
 .work-layout.is-pinned .work-card {
-  margin-top: 0;
   min-height: 52vh;
   display: flex;
   flex-direction: column;
@@ -537,7 +544,7 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-panel);
   overflow: hidden;
-  background: var(--surface);
+  background: var(--bg);
 }
 .stage-layer,
 .stage-caption {
@@ -545,7 +552,15 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
   transition: opacity 600ms var(--ease-out), transform 900ms var(--ease-out);
 }
 .stage-layer { position: absolute; inset: 0; transform: scale(1.04); }
-.stage-layer > * { width: 100%; height: 100%; object-fit: cover; }
+.stage-layer > img { width: 100%; height: 100%; object-fit: cover; }
+.stage-layer > .stage-name {   /* no photo yet: the project name fills the frame */
+  height: 100%;
+  padding: 24px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-style: italic;
+}
 .stage-layer.is-active { opacity: 1; transform: none; }
 .stage-captions { position: relative; margin-top: 28px; min-height: 150px; }
 .stage-caption { position: absolute; inset: 0 0 auto 0; transform: translateY(8px); }
@@ -558,7 +573,8 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
   line-height: 1;
   text-wrap: balance;
 }
-.stage-org { margin-top: 10px; font-size: 19px; color: var(--text-muted); }
+.stage-name + .stage-org { margin-top: 10px; }
+.stage-org { font-size: 19px; color: var(--text-muted); }
 
 /* ==========================================================================
    Book a session
