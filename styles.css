@@ -4,10 +4,23 @@
    ========================================================================== */
 
 @font-face {
-  font-family: "DM Sans";
-  src: url("/assets/fonts/dm-sans-latin-wght.woff2") format("woff2-variations"),
-       url("/assets/fonts/dm-sans-latin-wght.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "EB Garamond";
+  src: url("/assets/fonts/eb-garamond-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("/assets/fonts/eb-garamond-latin-wght-italic.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
   font-style: normal;
   font-display: swap;
 }
@@ -22,7 +35,8 @@
   --hairline: #D2D2D7;
   --accent: #0066CC;      /* inline text links + focus rings only */
 
-  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "EB Garamond", Georgia, serif;   /* always weight 400 */
+  --font-sans: "Figtree", system-ui, sans-serif;
 
   /* Shape */
   --radius-pill: 999px;
@@ -64,7 +78,9 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 17px;
+  font-weight: 500;
   line-height: 1.5;
+  font-synthesis: none;   /* never fake a bold or a slant */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -107,7 +123,7 @@ html.lenis, html.lenis body { height: auto; }
   background: var(--text);
   color: var(--bg);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   transform: translateY(-200%);
 }
 .skip-link:focus-visible { transform: none; }
@@ -120,25 +136,22 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---------- Type ---------- */
 .eyebrow {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
-@media (min-width: 768px) { .eyebrow { font-size: 13px; } }
 
-.heading {
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
-@media (min-width: 768px) { .heading { font-size: 44px; } }
-@media (min-width: 1024px) { .heading { font-size: 48px; } }
+h1 { font-size: clamp(44px, min(8vw, 13dvh), 112px); line-height: 0.95; }
+h2 { font-size: clamp(44px, 6.2vw, 80px); line-height: 1; }
 
 .muted { color: var(--text-muted); }
+h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone headings */
 .lede { color: var(--text-muted); max-width: 60ch; }
 .small { font-size: 13px; color: var(--text-muted); }
 
@@ -157,7 +170,7 @@ html.lenis, html.lenis body { height: auto; }
   background: var(--text);
   color: var(--bg);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
@@ -190,7 +203,7 @@ html.lenis, html.lenis body { height: auto; }
   align-items: center;
   gap: 6px;
   color: var(--accent);
-  font-weight: 500;
+  font-weight: 600;
 }
 .link::after {
   content: "";
@@ -245,9 +258,11 @@ html.lenis, html.lenis body { height: auto; }
   gap: 16px;
 }
 .wordmark {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
   white-space: nowrap;
   margin-right: auto;
 }
@@ -255,6 +270,7 @@ html.lenis, html.lenis body { height: auto; }
 .nav-links a {
   position: relative;
   font-size: 15px;
+  font-weight: 600;
   color: var(--text);
 }
 .nav-links a::after {
@@ -280,6 +296,7 @@ html.lenis, html.lenis body { height: auto; }
   min-height: 36px;
   padding: 0 4px;
   font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
 }
 .menu > summary::-webkit-details-marker { display: none; }
@@ -296,7 +313,7 @@ html.lenis, html.lenis body { height: auto; }
   display: block;
   padding: 14px 0;
   font-size: 19px;
-  font-weight: 500;
+  font-weight: 600;
   border-bottom: 1px solid var(--hairline);
 }
 .menu-list li:last-child a { border-bottom: 0; }
@@ -321,14 +338,7 @@ html.lenis, html.lenis body { height: auto; }
   gap: 40px;
   align-items: center;
 }
-.hero-copy { container-type: inline-size; }
 .hero-title {
-  /* "I teach people to use AI." is 10.77em wide in DM Sans 600.
-     On desktop the size follows the column so it always stays on one line. */
-  font-size: clamp(40px, 9.1cqi, 64px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
   margin-top: 20px;
 }
 .hero-title span { display: block; }
@@ -406,8 +416,6 @@ html.lenis, html.lenis body { height: auto; }
    Sections (shared)
    ========================================================================== */
 .section { padding-block: var(--section-space) 0; }
-.section .heading { max-width: 22ch; }
-@media (min-width: 1024px) { .section .heading { max-width: none; } }
 .book .heading .muted { display: block; }
 .section > .container > .heading { margin-bottom: 48px; }
 @media (min-width: 768px) { .section > .container > .heading { margin-bottom: 64px; } }
@@ -450,8 +458,9 @@ html.lenis, html.lenis body { height: auto; }
   min-height: 200px;
 }
 .stat-value {
-  font-size: 48px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 4.2vw, 64px);
+  font-weight: 400;
   letter-spacing: -0.03em;
   line-height: 1;
 }
@@ -473,7 +482,6 @@ html.lenis, html.lenis body { height: auto; }
   }
   .bento-photo { grid-row: span 2; aspect-ratio: auto; min-height: 520px; }
   .bento-text { grid-column: 1 / -1; }
-  .stat-value { font-size: 64px; }
 }
 @media (min-width: 1024px) {
   .bento {
@@ -499,15 +507,17 @@ html.lenis, html.lenis body { height: auto; }
   padding: 28px;
   transition: transform 600ms var(--ease-out);
 }
-.work-org { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+.work-org { font-size: 13px; font-weight: 600; color: var(--text-muted); }
 .work-name {
   margin-top: 10px;
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.15;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
 }
-.work-role { margin-top: 6px; font-weight: 500; }
+.work-role { margin-top: 8px; font-weight: 600; }
 .work-desc { margin-top: 16px; color: var(--text-muted); max-width: 52ch; }
 .work-outcome {
   margin-top: 20px;
@@ -520,8 +530,8 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (min-width: 768px) {
   .work-card { padding: 36px; }
-  .work-name { font-size: 28px; }
 }
+@media (min-width: 1024px) { .work-name { font-size: 36px; } }
 /* Stacked fallback on wide screens (no JS / reduced motion): image beside text */
 @media (min-width: 1024px) {
   .work-layout:not(.is-pinned) .work-entry {
@@ -574,11 +584,12 @@ html.lenis, html.lenis body { height: auto; }
 .stage-caption { position: absolute; inset: 0 0 auto 0; transform: translateY(8px); }
 .stage-caption.is-active { opacity: 1; transform: none; }
 .stage-name {
-  font-size: 36px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 400;
   letter-spacing: -0.02em;
-  line-height: 1.08;
-  max-width: 16ch;
+  line-height: 1;
+  text-wrap: balance;
 }
 .stage-org { margin-top: 10px; font-size: 19px; color: var(--text-muted); }
 
@@ -599,8 +610,8 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 640px) { .form-panel { padding: 40px; } }
 
 .field { display: grid; gap: 8px; }
-.field label { font-size: 15px; font-weight: 500; }
-.optional { font-weight: 400; color: var(--text-muted); }
+.field label { font-size: 15px; font-weight: 600; }
+.optional { font-weight: 500; color: var(--text-muted); }
 .field input,
 .field select,
 .field textarea {
@@ -702,6 +713,7 @@ html.lenis, html.lenis body { height: auto; }
   align-items: center;
   padding-block: 96px;
 }
+.thanks .muted { display: block; }
 .thanks .btn { margin-top: 40px; }
 
 /* ==========================================================================
