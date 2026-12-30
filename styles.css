@@ -394,8 +394,8 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
    inside the window; the negative margin cancels it out in the layout. */
 .line {
   overflow: clip;
-  padding: 0.05em 0.1em 0.18em;
-  margin: -0.05em -0.1em -0.18em;
+  padding: 0.05em 0.1em 0.2em;
+  margin: -0.05em -0.1em -0.2em;
 }
 
 /* Motion A. Opening: pure CSS so text never waits on JS. Ends at 1.65s. */
