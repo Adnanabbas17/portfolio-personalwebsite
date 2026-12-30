@@ -27,12 +27,11 @@ The booking form only submits on Netlify. Locally, the submit button shows its "
 | Path | What it is |
 |---|---|
 | `index.html` | The whole page: header, hero, About, Work, Booking, footer |
-| `styles.css` | Tokens (colors, shape, motion) and all styles |
-| `js/main.js` | Header, mobile menu, booking form validation, lazy 3D loader |
-| `js/motion.js` | Lenis smooth scroll, reveals, pinned Work section, tilt, pinned library URLs |
-| `js/hero3d.js` | The Three.js pebble (desktop fine pointers only) |
+| `styles.css` | Tokens (colors, shape, motion), all styles, the opening and the scroll-driven motion |
+| `js/main.js` | Header, mobile menu, booking form validation |
+| `js/motion.js` | Lenis smooth scroll, reveals, sticky Work stage, tilt, pinned library URLs |
 | `thank-you.html` | Page shown after a booking request |
-| `assets/` | Images, favicon, Open Graph image, fonts (DM Sans, SIL OFL) |
+| `assets/` | Portrait, favicon, Open Graph image, fonts (EB Garamond and Figtree, both SIL OFL) |
 | `netlify.toml` | Publish settings and security headers (CSP) |
 | `CLAUDE.md` | Locked design decisions. Read before changing anything. |
 
@@ -48,24 +47,33 @@ The sticky image panel on desktop is built from these entries automatically.
 
 To add a project photo, save it as `/assets/work-N.webp` (16:10, 1600x1000) and replace the entry's `<div class="placeholder">` with the `<img>` tag shown in the comment above it. Write a real `alt` that describes the photo.
 
-## Add your portrait
+Until an entry has a photo, the desktop panel shows the project name in large italic and phones show no image area. Both switch to the photo on their own once the `<img>` is there.
 
-Save `/assets/adnan.webp` (1200x1500, natural light, plain background) and replace the placeholder in the About section with the `<img>` tag from the comment there.
+## Change the portrait
+
+The hero photo is two files. Replace both and keep the names:
+
+- `/assets/adnan-hero.webp`: 1200x1500
+- `/assets/adnan-hero-600.webp`: 600x750, under 80 KB
+
+Crop to 4:5 with the face in the upper half. CSS turns the photo black and white, so save it in color. A transparent background also works.
+
+Files in `/assets/` are cached for 7 days, so returning visitors may see the old photo for up to a week.
+
+## Fonts
+
+- EB Garamond (weight 400, plus its real italic): headings, wordmark, project names, stat numbers, About statement
+- Figtree: everything else
+
+Both are self-hosted in `assets/fonts/`, from `@fontsource-variable/eb-garamond@6.0.1` and `@fontsource-variable/figtree@6.0.0`.
 
 ## Updating a library version
 
-Versions are pinned in two places:
+Versions are pinned in `js/motion.js` (`LIBS`): GSAP, ScrollTrigger, Lenis, Phosphor Icons.
 
-- `js/motion.js` (`LIBS`): GSAP, ScrollTrigger, Lenis, Phosphor Icons
-- `index.html` (the `importmap`): Three.js
+## Restore v1
 
-If you change the importmap, recompute its hash and replace the `sha256-...` value in `netlify.toml`, or the browser will block it:
-
-```bash
-python3 -c "import re,hashlib,base64;s=open('index.html').read();m=re.search(r'<script type=\"importmap\">(.*?)</script>',s,re.S);print('sha256-'+base64.b64encode(hashlib.sha256(m.group(1).encode()).digest()).decode())"
-```
-
-To regenerate the static 3D fallback (`assets/hero-object.webp`), render the scene and call `snapshot()` from `createHeroScene` (see `js/hero3d.js`).
+The site before this redesign is commit `a97a2f6` (tag `v1-pebble`).
 
 ## Deploy
 

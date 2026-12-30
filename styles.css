@@ -48,7 +48,6 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 200ms;
   --dur: 800ms;
-  --dur-slow: 1200ms;
   --stagger: 80ms;
 
   /* Layout */
