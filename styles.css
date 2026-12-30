@@ -284,7 +284,7 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
   transition: transform var(--dur-fast) var(--ease-out);
 }
 .nav-links a:hover::after { transform: scaleX(1); }
-.site-header .btn { min-height: 36px; padding: 0 16px; font-size: 14px; }
+.site-header .btn { flex: none; min-height: 36px; padding: 0 16px; font-size: 14px; }
 
 /* Mobile menu: native <details>, works without JS */
 .menu { position: static; }
@@ -317,6 +317,14 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
   border-bottom: 1px solid var(--hairline);
 }
 .menu-list li:last-child a { border-bottom: 0; }
+
+/* Small phones: the 24px wordmark needs the room. "Menu" stays as text. */
+@media (max-width: 419px) {
+  .header-inner { gap: 10px; }
+  .site-header .btn { padding: 0 12px; }
+  .menu > summary .ph { display: none; }
+}
+@media (max-width: 349px) { .site-header .btn { display: none; } }   /* the hero button is right below */
 
 @media (min-width: 768px) {
   .nav-links { display: flex; }
@@ -550,7 +558,7 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
   top: calc(var(--header-h) + 40px);
 }
 .work-layout.is-pinned .work-media { display: none; }
-.work-layout.is-pinned .work-list { gap: 24px; padding-bottom: 8vh; }
+.work-layout.is-pinned .work-list { gap: 24px; }
 .work-layout.is-pinned .work-media + .work-card { margin-top: 0; }
 .work-layout.is-pinned .work-card {
   min-height: 52vh;
@@ -755,7 +763,7 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
     /* D. Work curtain. Eased so it is full width before the heading appears. */
     .work { view-timeline-name: --work; }
     .work::before {
-      animation: curtain var(--ease-out) both;
+      animation: curtain ease-out both;
       animation-timeline: --work;
       animation-range: entry 0% entry 25%;
     }
