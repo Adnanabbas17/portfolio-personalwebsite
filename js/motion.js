@@ -1,4 +1,5 @@
-// Motion: Lenis smooth scroll + GSAP ScrollTrigger.
+// Motion: Lenis smooth scroll, reveals, the sticky Work stage and panel tilt.
+// The hero, statement and curtain scroll motion is native CSS (styles.css), not JS.
 // Every animation here has a reason (see CLAUDE.md). Only transform and opacity animate.
 
 // JS-side motion constants. CSS-side durations and easing live in styles.css (:root).

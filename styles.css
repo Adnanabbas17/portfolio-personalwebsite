@@ -383,14 +383,34 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
   .hero-ctas { order: 3; margin-top: 0; justify-self: start; flex-direction: column; align-items: flex-start; }
 }
 
-/* Entrance: pure CSS so text never waits on JS */
+/* Clip window for the h1 entrance. The padding keeps the descenders of "p" and "y"
+   inside the window; the negative margin cancels it out in the layout. */
+.line {
+  overflow: clip;
+  padding: 0.05em 0.1em 0.18em;
+  margin: -0.05em -0.1em -0.18em;
+}
+
+/* Motion A. Opening: pure CSS so text never waits on JS. Ends at 1.65s. */
+@media (prefers-reduced-motion: no-preference) {
+  .line-inner { animation: line-up 1.1s var(--ease-out) both; }
+  .line + .line .line-inner { animation-delay: 120ms; }
+  .portrait-img { animation: portrait-in 1.4s 250ms var(--ease-out) both; }
+  .enter { animation: rise-in var(--dur) 60ms var(--ease-out) both; }
+  .hero-sub.enter { animation-delay: 700ms; }
+  .hero-ctas.enter { animation-delay: 780ms; }
+}
+@keyframes line-up {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+@keyframes portrait-in {
+  from { opacity: 0; transform: translateY(40px) scale(1.08); }
+  to { opacity: 1; transform: none; }
+}
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
-}
-.enter {
-  animation: rise-in var(--dur) var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * var(--stagger) + 60ms);
 }
 
 /* ==========================================================================
@@ -551,7 +571,7 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
   opacity: 0;
   transition: opacity 600ms var(--ease-out), transform 900ms var(--ease-out);
 }
-.stage-layer { position: absolute; inset: 0; transform: scale(1.04); }
+.stage-layer { position: absolute; inset: 0; transform: scale(1.08); transition-duration: 600ms, 1.4s; }
 .stage-layer > img { width: 100%; height: 100%; object-fit: cover; }
 .stage-layer > .stage-name {   /* no photo yet: the project name fills the frame */
   height: 100%;
@@ -698,6 +718,63 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
 }
 .thanks .muted { display: block; }
 .thanks .btn { margin-top: 40px; }
+
+/* ==========================================================================
+   Scroll-driven motion (native CSS, no JS, same on phones and desktop).
+   Browsers without support skip this block and show the finished state.
+   ========================================================================== */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* B. Hero exit. The scroll animations sit on the parents (.hero-title, .portrait-zoom)
+       of the elements with the entrance animations, so they never cancel each other. */
+    .hero { view-timeline-name: --hero; }
+    .hero-title {
+      animation: title-out linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 60%;
+    }
+    .portrait-zoom {
+      animation: portrait-zoom linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* C. Statement sweep. Both keyframes state both background sizes, or the text jumps.
+       The only gradients on the site, and the only text in --text-meta (large text, 3:1 is enough). */
+    .about { view-timeline-name: --about; }
+    .statement-text {
+      color: transparent;
+      background: linear-gradient(var(--text), var(--text)) 0 0 / 0% 100% no-repeat, linear-gradient(var(--text-meta), var(--text-meta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: light linear both;
+      animation-timeline: --about;
+      animation-range: cover 25% cover 60%;
+    }
+
+    /* D. Work curtain. Eased so it is full width before the heading appears. */
+    .work { view-timeline-name: --work; }
+    .work::before {
+      animation: curtain var(--ease-out) both;
+      animation-timeline: --work;
+      animation-range: entry 0% entry 25%;
+    }
+  }
+}
+@keyframes title-out {
+  to { opacity: 0; transform: translateY(-30%); }
+}
+@keyframes portrait-zoom {
+  to { transform: scale(1.14); }
+}
+@keyframes light {
+  from { background-size: 0% 100%, 100% 100%; }
+  to { background-size: 100% 100%, 100% 100%; }
+}
+@keyframes curtain {
+  from { transform: scaleX(0.92); }
+  to { transform: scaleX(1); }
+}
 
 /* ==========================================================================
    Reduced motion: everything visible, nothing moves
