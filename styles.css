@@ -326,75 +326,61 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
 /* ==========================================================================
    Hero
    ========================================================================== */
-.hero {
-  min-height: calc(100dvh - var(--header-h));
-  display: flex;
-  align-items: center;
-  padding-block: 48px 64px;
-}
+.hero { padding-top: 32px; }   /* no bottom padding: the stat cards overlap the portrait */
 .hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
+  /* under 1024: centered stack, in DOM order */
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
 }
-.hero-title {
-  margin-top: 20px;
-}
-.hero-title span { display: block; }
+.hero-title { margin-top: 16px; }
+.line,
+.line-inner { display: block; text-wrap: balance; }
 .hero-sub {
   margin-top: 24px;
-  max-width: 42ch;
+  max-width: 26ch;
   color: var(--text-muted);
-  font-size: 17px;
+  text-wrap: balance;
 }
 .hero-ctas {
-  margin-top: 36px;
+  margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 16px 28px;
 }
-
-.hero-visual {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  margin-inline: auto;
-  aspect-ratio: 1 / 1;
+.portrait {
+  margin-top: 40px;
+  width: min(72vw, 320px);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--hairline) 45%, var(--bg));
 }
-.hero-visual img,
-.hero-visual canvas {
-  position: absolute;
-  inset: 0;
+.portrait-zoom { height: 100%; }
+.portrait-img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: grayscale(1);
 }
-.hero-visual img { object-fit: contain; }
-.hero-visual canvas { opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); }
-.hero-visual.is-live canvas { opacity: 1; }
-.hero-visual.is-live img { opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); }
-.hero-shadow {
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 9%;
-  height: 9%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--text) 30%, transparent), color-mix(in srgb, var(--text) 0%, transparent));
-  filter: blur(6px);
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-.hero-object { position: absolute; inset: 0; }
 
-@media (min-width: 768px) {
-  .hero-sub { font-size: 19px; }
-}
 @media (min-width: 1024px) {
-  .hero { padding-block: 32px 64px; }
-  .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; }
-  .hero-visual { max-width: none; margin-right: -4%; width: 104%; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: 56px;
+  }
+  .hero-grid > .eyebrow,
+  .hero-title { grid-column: 1 / -1; }
+  .hero-title { margin-bottom: 24px; }
+  /* Visual order: text, portrait, CTAs */
+  .hero-sub { order: 1; margin-top: 0; justify-self: end; text-align: right; }
+  .portrait { order: 2; margin-top: 0; width: min(350px, 44dvh, 27vw); }
+  .hero-ctas { order: 3; margin-top: 0; justify-self: start; flex-direction: column; align-items: flex-start; }
 }
 
 /* Entrance: pure CSS so text never waits on JS */
@@ -406,11 +392,6 @@ h1 .muted, h2 .muted { font-style: italic; }   /* second phrase of two-tone head
   animation: rise-in var(--dur) var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * var(--stagger) + 60ms);
 }
-[data-enter="1"] { --i: 1; }
-[data-enter="2"] { --i: 2; }
-[data-enter="3"] { --i: 3; }
-[data-enter="4"] { --i: 4; }
-.hero-visual.enter { animation-duration: var(--dur-slow); }
 
 /* ==========================================================================
    Sections (shared)

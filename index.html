@@ -23,7 +23,6 @@
   <link rel="stylesheet" href="/styles.css">
   <!-- Phosphor Icons (regular) and GSAP/ScrollTrigger/Lenis are loaded from js/ (pinned versions in js/motion.js) so they never block the first paint. -->
 
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
   <script type="module" src="/js/main.js"></script>
 </head>
 <body>
@@ -54,23 +53,23 @@
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow enter" data-enter="0">AI educator · Product builder</p>
-          <h1 class="hero-title enter" id="hero-title" data-enter="1">
-            <span>I teach people to use AI.</span>
-            <span class="muted">Practically.</span>
-          </h1>
-          <p class="hero-sub enter" data-enter="2">Workshops, coaching and programs for students, professionals and teams. 3000+ learners mentored so far.</p>
-          <div class="hero-ctas enter" data-enter="3">
-            <a class="btn btn--lg" href="#book">Book a session</a>
-            <a class="link" href="#work">See my work <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-          </div>
+        <p class="eyebrow enter">AI educator · Product builder</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="line"><span class="line-inner">I teach people to use AI.</span></span>
+          <span class="line"><span class="line-inner muted">Practically.</span></span>
+        </h1>
+        <p class="hero-sub enter">Workshops, coaching and programs for students, professionals and teams.</p>
+        <div class="hero-ctas enter">
+          <a class="btn btn--lg" href="#book">Book a session</a>
+          <a class="link" href="#work">See my work <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
         </div>
 
-        <div class="hero-visual enter" data-enter="4" data-hero-visual>
-          <div class="hero-shadow" data-hero-shadow aria-hidden="true"></div>
-          <img src="/assets/hero-object.webp" srcset="/assets/hero-object-600.webp 600w, /assets/hero-object.webp 1200w" sizes="(min-width: 1024px) 45vw, 420px" width="1200" height="1200" alt="" decoding="async">
-          <div class="hero-object" data-hero-object></div>
+        <!-- PORTRAIT: to change it, replace /assets/adnan-hero.webp (1200x1500) and /assets/adnan-hero-600.webp (600x750).
+             Crop 4:5 with the face in the upper half. A transparent background also works. -->
+        <div class="portrait">
+          <div class="portrait-zoom">
+            <img class="portrait-img" src="/assets/adnan-hero.webp" srcset="/assets/adnan-hero-600.webp 600w, /assets/adnan-hero.webp 1200w" sizes="(min-width: 1024px) 350px, 72vw" width="1200" height="1500" alt="Portrait of Adnan Abbas" fetchpriority="high" decoding="async">
+          </div>
         </div>
       </div>
     </section>

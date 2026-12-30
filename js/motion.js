@@ -37,7 +37,7 @@ export function loadStylesheet(href) {
   document.head.appendChild(l);
 }
 
-// Smooth scroll, pinning and the 3D object only exist on desktop fine pointers.
+// Smooth scroll and the sticky Work stage only exist on desktop fine pointers.
 // Touch devices keep native scrolling (Lenis does not smooth touch by default anyway),
 // so phones never download GSAP or Lenis.
 export const isDesktopPointer = () =>
@@ -75,18 +75,6 @@ function initSmoothScroll() {
       },
     });
     history.pushState(null, '', id);
-  });
-}
-
-function initHeroScroll(onHeroProgress) {
-  const { ScrollTrigger } = window;
-  const heroEl = document.querySelector('.hero');
-  if (!ScrollTrigger || !heroEl || !onHeroProgress) return;
-  ScrollTrigger.create({
-    trigger: heroEl,
-    start: 'top top',
-    end: 'bottom top',
-    onUpdate: (self) => onHeroProgress(self.progress),
   });
 }
 
@@ -214,7 +202,7 @@ function initTilt() {
   });
 }
 
-export async function initMotion({ onHeroProgress } = {}) {
+export async function initMotion() {
   if (prefersReducedMotion()) return;
   initReveals();
   initTilt();
@@ -226,7 +214,6 @@ export async function initMotion({ onHeroProgress } = {}) {
   }
   window.gsap.registerPlugin(window.ScrollTrigger);
   initSmoothScroll();
-  initHeroScroll(onHeroProgress);
   initWork();
 }
 
