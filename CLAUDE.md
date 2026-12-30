@@ -70,6 +70,9 @@ Eyebrows: max 2 on the page ("AI educator · Product builder" in the hero, "Book
 ## CTA label lock
 - Booking: "Book a session" (header + hero), "Send request" (form submit). Portfolio: "See my work". Thank-you page: "Back to home". No other CTA wording. No CTA wraps on desktop.
 
+## Site icons
+- `favicon.png` (64px, rounded) and `apple-touch-icon.png` (180px, square, iOS rounds it): EB Garamond 400 "A" in `--bg` on a `--text` tile.
+
 ## Portrait rules
 - `/assets/adnan-hero.webp` (1200x1500) and `/assets/adnan-hero-600.webp` (600x750, under 80 KB). 4:5, face in the upper half. Only crop and resize: never alter his face or body, never use a stock or generated face.
 - Frame: radius 24px, width `min(72vw, 320px)`, from 1024px `min(350px, 44dvh, 27vw)`. It must stay narrower than the middle stat card.
